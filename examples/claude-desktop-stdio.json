@@ -1,8 +1,8 @@
 {
   "mcpServers": {
     "serpkeep": {
-      "command": "node",
-      "args": ["./bin/serpkeep-mcp.mjs"],
+      "command": "npx",
+      "args": ["-y", "serpkeep-mcp"],
       "env": {
         "SERPKEEP_TOKEN": "serpkeep_demo"
       }
