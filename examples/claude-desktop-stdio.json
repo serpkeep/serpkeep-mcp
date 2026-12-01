@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "serpkeep": {
+      "command": "node",
+      "args": ["./bin/serpkeep-mcp.mjs"],
+      "env": {
+        "SERPKEEP_TOKEN": "serpkeep_demo"
+      }
+    }
+  }
+}
