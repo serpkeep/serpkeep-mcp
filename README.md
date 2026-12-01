@@ -1,6 +1,6 @@
 # serpkeep-mcp
 
-Lightweight open-source MCP configuration and zero-dependency stdio bridge for **SerpKeep** (`https://serpkeep.com/mcp`), a hosted multi-source SEO MCP server for **Google Search Console**, **Google Analytics 4**, and **Bing Webmaster Tools**.
+Zero-dependency MCP stdio bridge and client configuration for **SerpKeep** (`https://serpkeep.com/mcp`), a hosted multi-source SEO MCP server for **Google Search Console**, **Google Analytics 4**, and **Bing Webmaster Tools**.
 
 Connect Claude, Cursor, Claude Code, or ChatGPT in under 60 seconds with OAuth 2.1 + PKCE S256, without maintaining local Python environments or static GCP service account JSON files.
 
@@ -33,17 +33,27 @@ claude mcp add --transport http serpkeep https://serpkeep.com/mcp
 ### ChatGPT / OpenAI MCP clients
 Connect `https://serpkeep.com/mcp` using OAuth 2.1 Dynamic Client Registration (`/.well-known/oauth-protected-resource`).
 
-## Zero-dependency stdio bridge (for stdio-only hosts)
+## Zero-dependency stdio bridge (`npx -y serpkeep-mcp`)
 
-If your MCP host only supports local stdio servers, run the included Node 18+ bridge (`bin/serpkeep-mcp.mjs`). It requires zero npm packages:
+If your MCP host only supports local stdio servers, run `serpkeep-mcp` via `npx` (requires Node 18+, zero runtime dependencies):
 
 ```bash
-# Test against the public read-only sample dataset
-SERPKEEP_TOKEN=serpkeep_demo node ./bin/serpkeep-mcp.mjs
+# Verify connectivity and list all 10 tools against the public sample dataset
+npx -y serpkeep-mcp --check
 
-# Or use a personal MCP Bearer token minted from https://serpkeep.com/dashboard
-SERPKEEP_TOKEN=sk_mcp_your_token node ./bin/serpkeep-mcp.mjs
+# Print ready-to-paste client config for cursor, claude, or claude-code
+npx -y serpkeep-mcp --print-config cursor
+
+# Run the stdio bridge with a personal MCP Bearer token from https://serpkeep.com/dashboard
+SERPKEEP_TOKEN=sk_mcp_your_token npx -y serpkeep-mcp
 ```
+
+CLI flags:
+- `--url <url>` (or `SERPKEEP_MCP_URL`): override the remote MCP endpoint (default `https://serpkeep.com/mcp`).
+- `--token <bearer>` (or `SERPKEEP_TOKEN`): personal MCP Bearer token (default `serpkeep_demo`).
+- `--check`: verify connectivity and print discovered tools.
+- `--print-config <cursor|claude|claude-code>`: print client setup snippet.
+- `--version` / `--help`: display version or usage.
 
 See [examples/claude-desktop-stdio.json](./examples/claude-desktop-stdio.json) and [examples/cursor-mcp.json](./examples/cursor-mcp.json).
 
