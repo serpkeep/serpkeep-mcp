@@ -1,85 +1,76 @@
 #!/usr/bin/env node
 /**
- * Minimal zero-dependency stdio-to-Streamable-HTTP bridge for SerpKeep MCP.
+ * Zero-dependency stdio-to-Streamable-HTTP bridge for SerpKeep MCP.
  * Native remote HTTP clients (Claude, Cursor, ChatGPT) can connect directly to:
  *   https://serpkeep.com/mcp
- * Use this bridge only for stdio-only MCP hosts.
+ * Use `npx -y serpkeep-mcp` for stdio-only MCP hosts or quick CLI checks.
  */
 import readline from "node:readline";
+import {
+  PACKAGE_VERSION,
+  buildClientConfigSnippet,
+  formatHelpText,
+  forwardJsonRpcLine,
+  parseCliArgs,
+} from "../lib/bridge.mjs";
 
-const ENDPOINT = (process.env.SERPKEEP_MCP_URL || "https://serpkeep.com/mcp").trim();
-const TOKEN = (process.env.SERPKEEP_TOKEN || "serpkeep_demo").trim();
+let config;
+try {
+  config = parseCliArgs(process.argv.slice(2), process.env);
+} catch (err) {
+  process.stderr.write(`${err instanceof Error ? err.message : String(err)}\n`);
+  process.exit(1);
+}
+
+if (config.mode === "help") {
+  process.stdout.write(`${formatHelpText()}\n`);
+  process.exit(0);
+}
+
+if (config.mode === "version") {
+  process.stdout.write(`${PACKAGE_VERSION}\n`);
+  process.exit(0);
+}
+
+if (config.mode === "print-config") {
+  process.stdout.write(`${buildClientConfigSnippet(config.configTarget, config.endpoint)}\n`);
+  process.exit(0);
+}
+
+if (config.mode === "check") {
+  const payload = JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list", params: {} });
+  const raw = await forwardJsonRpcLine(payload, {
+    endpoint: config.endpoint,
+    token: config.token,
+  });
+  if (!raw) {
+    process.stderr.write("No response received from remote MCP endpoint.\n");
+    process.exit(1);
+  }
+  const parsed = JSON.parse(raw);
+  if (parsed.error) {
+    process.stderr.write(`MCP check failed: ${parsed.error.message}\n`);
+    process.exit(1);
+  }
+  const tools = parsed.result?.tools ?? [];
+  process.stdout.write(
+    `Connected to ${config.endpoint} (${tools.length} tools: ${tools.map((t) => t.name).join(", ")})\n`
+  );
+  process.exit(0);
+}
 
 const rl = readline.createInterface({
   input: process.stdin,
   crlfDelay: Infinity,
 });
 
-async function forwardLine(line) {
-  const trimmed = line.trim();
-  if (!trimmed) return;
-
-  let parsed;
-  try {
-    parsed = JSON.parse(trimmed);
-  } catch {
-    process.stdout.write(
-      JSON.stringify({
-        jsonrpc: "2.0",
-        id: null,
-        error: { code: -32700, message: "Parse error: invalid JSON on stdin." },
-      }) + "\n"
-    );
-    return;
-  }
-
-  try {
-    const res = await fetch(ENDPOINT, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Accept: "application/json, text/event-stream",
-        Authorization: `Bearer ${TOKEN}`,
-      },
-      body: JSON.stringify(parsed),
-    });
-
-    if (res.status === 202 || res.status === 204) {
-      return;
-    }
-
-    const text = await res.text();
-    if (!res.ok) {
-      process.stdout.write(
-        JSON.stringify({
-          jsonrpc: "2.0",
-          id: parsed.id ?? null,
-          error: {
-            code: -32000,
-            message: `Remote MCP server returned HTTP ${res.status}.`,
-          },
-        }) + "\n"
-      );
-      return;
-    }
-
-    if (text.trim()) {
-      process.stdout.write(text.trim() + "\n");
-    }
-  } catch (err) {
-    process.stdout.write(
-      JSON.stringify({
-        jsonrpc: "2.0",
-        id: parsed.id ?? null,
-        error: {
-          code: -32001,
-          message: err instanceof Error ? err.message : "Network error calling SerpKeep MCP.",
-        },
-      }) + "\n"
-    );
-  }
-}
-
 rl.on("line", (line) => {
-  void forwardLine(line);
+  void forwardJsonRpcLine(line, {
+    endpoint: config.endpoint,
+    token: config.token,
+  }).then((output) => {
+    if (output) {
+      process.stdout.write(`${output}\n`);
+    }
+  });
 });
