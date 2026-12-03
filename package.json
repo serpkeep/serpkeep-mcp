@@ -10,7 +10,7 @@
     ".": "./lib/bridge.mjs"
   },
   "bin": {
-    "serpkeep-mcp": "./bin/serpkeep-mcp.mjs"
+    "serpkeep-mcp": "bin/serpkeep-mcp.mjs"
   },
   "files": [
     "bin/",
