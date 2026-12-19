@@ -1,6 +1,8 @@
 # serpkeep-mcp
 
-Zero-dependency MCP stdio bridge and client configuration for **SerpKeep** (`https://serpkeep.com/mcp`), a hosted multi-source SEO MCP server for **Google Search Console**, **Google Analytics 4**, and **Bing Webmaster Tools**.
+Prepare an SEO client report in Claude, ChatGPT or Cursor with [SerpKeep's hosted Google Search Console MCP server](https://serpkeep.com/google-search-console-mcp). Compare clicks across two saved periods, find competing pages and export saved rows as CSV or JSON. Connect Google Analytics 4 and Bing Webmaster Tools separately to add organic sessions and Bing search data.
+
+Use the hosted URL directly in clients that support remote MCP. This package provides a zero-dependency stdio bridge for clients that need a local process.
 
 [Sign in to SerpKeep](https://serpkeep.com/dashboard) with Google before authorizing a remote connector in the same browser profile. Otherwise the connector uses sample data. Run `list_properties` and check for `dataSource` set to `live`. If it says `demo`, sign in and reconnect. Search Console access is read-only. Add GA4 or Bing separately in the dashboard.
 
@@ -40,7 +42,7 @@ Connect `https://serpkeep.com/mcp` using OAuth 2.1 Dynamic Client Registration (
 If your MCP host only supports local stdio servers, run `serpkeep-mcp` via `npx` (requires Node 18+, zero runtime dependencies):
 
 ```bash
-# Verify connectivity and list all 10 tools against the public sample dataset
+# Verify connectivity and list all 13 standard tools against the public sample dataset
 npx -y serpkeep-mcp --check
 
 # Print ready-to-paste client config for cursor, claude, or claude-code
@@ -79,7 +81,7 @@ See [examples/claude-desktop-stdio.json](./examples/claude-desktop-stdio.json) a
 
 ## Storage and export limits
 
-SerpKeep keeps up to 15,000 web rows per property, newest dates first. A new sync can displace earlier rows. The snapshot expires 365 days after its last write. Keep independent copies and check that both periods are present before comparing. The connector cannot restore data Google no longer supplies.
+SerpKeep keeps up to 15,000 web rows per property, newest dates first. A new sync can displace earlier rows. The snapshot expires 365 days after its last write. Keep independent copies and check that both periods are present before comparing. Sync on demand while Google still supplies the data.
 
 - Connect your workspace: [https://serpkeep.com](https://serpkeep.com)
 - Live browser MCP playground: [https://serpkeep.com/mcp](https://serpkeep.com/mcp)
