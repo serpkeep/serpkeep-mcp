@@ -2,7 +2,9 @@
 
 Zero-dependency MCP stdio bridge and client configuration for **SerpKeep** (`https://serpkeep.com/mcp`), a hosted multi-source SEO MCP server for **Google Search Console**, **Google Analytics 4**, and **Bing Webmaster Tools**.
 
-Connect Claude, Cursor, Claude Code, or ChatGPT in under 60 seconds with OAuth 2.1 + PKCE S256, without maintaining local Python environments or static GCP service account JSON files.
+[Sign in to SerpKeep](https://serpkeep.com/dashboard) with Google before authorizing a remote connector in the same browser profile. Otherwise the connector uses sample data. Run `list_properties` and check for `dataSource` set to `live`. If it says `demo`, sign in and reconnect. Search Console access is read-only. Add GA4 or Bing separately in the dashboard.
+
+[Setup and a two-period example](https://serpkeep.com/google-search-console-mcp) · [Tool reference](https://serpkeep.com/docs#mcp) · [Try sample data](https://serpkeep.com/mcp#playground)
 
 ## Quick start (hosted remote MCP, recommended)
 
@@ -12,7 +14,7 @@ Connect Claude, Cursor, Claude Code, or ChatGPT in under 60 seconds with OAuth 2
    ```text
    https://serpkeep.com/mcp
    ```
-3. Complete OAuth 2.1 sign-in to connect your Google Search Console (and optional GA4 / Bing) workspace, or test immediately with the built-in sample dataset.
+3. Approve access and check the property list.
 
 ### Cursor (`.cursor/mcp.json`)
 ```json
@@ -57,26 +59,29 @@ CLI flags:
 
 See [examples/claude-desktop-stdio.json](./examples/claude-desktop-stdio.json) and [examples/cursor-mcp.json](./examples/cursor-mcp.json).
 
-## Available MCP tools (10 annotated tools)
+## Available MCP tools (13 standard tools)
 
 | Tool | Source | Description |
 | --- | --- | --- |
 | `list_properties` | GSC | List verified Search Console properties with archived row counts and synced date ranges. |
-| `sync_property` | GSC | Pull 25,000-row Search Analytics batches into your permanent archive. |
-| `query_search_analytics` | GSC | Query clicks, impressions, CTR, and position across ranges older than 16 months. |
+| `sync_property` | GSC | Sync on demand. The default fetch limit is 25,000 web rows. Up to 15,000 are saved per property. |
+| `query_search_analytics` | GSC | Query clicks, impressions, CTR and position for saved dates. Default sync omits country and device. |
 | `find_cannibalization` | GSC | Detect queries split across competing URLs with wasted-click scores and canonical fixes. |
-| `find_striking_distance` | GSC | Surface Page 2 queries (positions 6 to 25) ranked by estimated Top-3 click upside. |
-| `compare_periods` | GSC | Diff any two date ranges for Core Update winners, losers, and position shifts. |
-| `export_unlimited_rows` | GSC | Export full CSV or JSON rows without the 1,000-row Search Console UI cap. |
-| `query_ga4_organic` | GA4 | Query GA4 organic search landing-page sessions, engaged sessions, users, and key events. |
+| `find_striking_distance` | GSC | Surface Page 2 queries (positions 11 to 20 by default) ranked by estimated Top-3 click upside. |
+| `compare_periods` | GSC | Compare saved periods and review up to 25 changes by absolute click difference. |
+| `export_unlimited_rows` | GSC | Export saved rows in CSV or JSON. Storage limits apply despite the tool name. |
+| `query_ga4_organic` | GA4 | Query organic landing page sessions. Request users or key events separately. |
 | `query_bing_webmaster` | Bing | Query Bing Webmaster Tools clicks, impressions, CTR, and average position. |
-| `generate_client_report` | All | Generate a Markdown or JSON SEO change report combining period deltas, cannibalization, Page 2 wins, GA4, and Bing. |
+| `generate_client_report` | All | Generate a Markdown or JSON report. Check optional GA4 and Bing dates separately. |
+| `find_ctr_opportunities` | GSC | Compare CTR with position benchmarks. |
+| `audit_site_seo` | Web | Check public pages, redirects and crawl files. |
+| `get_ai_visibility` | GSC | Inspect available AI Overviews and AI Mode data. |
 
-## Hosted multi-site archive and agency client reports
+## Storage and export limits
 
-Need permanent Search Console history past Google's 16-month cutoff, multi-client workspaces across GSC + GA4 + Bing, and 1-click Markdown/HTML/CSV client SEO change reports?
+SerpKeep keeps up to 15,000 web rows per property, newest dates first. A new sync can displace earlier rows. The snapshot expires 365 days after its last write. Keep independent copies and check that both periods are present before comparing. The connector cannot restore data Google no longer supplies.
 
-- Connect your workspace in 30 seconds: [https://serpkeep.com](https://serpkeep.com)
+- Connect your workspace: [https://serpkeep.com](https://serpkeep.com)
 - Live browser MCP playground: [https://serpkeep.com/mcp](https://serpkeep.com/mcp)
 - Free zero-signup browser SEO tools: [https://serpkeep.com/tools/keyword-cannibalization-checker](https://serpkeep.com/tools/keyword-cannibalization-checker)
 
