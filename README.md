@@ -4,6 +4,8 @@ Prepare an SEO client report in Claude, ChatGPT or Cursor with [SerpKeep's hoste
 
 Use the hosted URL directly in clients that support remote MCP. This package provides a zero-dependency stdio bridge for clients that need a local process.
 
+[SerpKeep plans](https://serpkeep.com/pricing) include free on-demand Search Console reports. Paid plans cost $29 a month for Pro, $79 for Agency and $149 for Scale (USD).
+
 [Sign in to SerpKeep](https://serpkeep.com/dashboard) with Google before authorizing a remote connector in the same browser profile. Otherwise the connector uses sample data. Run `list_properties` and check for `dataSource` set to `live`. If it says `demo`, sign in and reconnect. Search Console access is read-only. Add GA4 or Bing separately in the dashboard.
 
 [Setup and a two-period example](https://serpkeep.com/google-search-console-mcp) · [Tool reference](https://serpkeep.com/docs#mcp) · [Try sample data](https://serpkeep.com/mcp#playground)
