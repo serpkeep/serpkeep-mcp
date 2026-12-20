@@ -12,6 +12,7 @@ import {
   formatHelpText,
   forwardJsonRpcLine,
   parseCliArgs,
+  sampleDataNotice,
 } from "../lib/bridge.mjs";
 
 let config;
@@ -56,7 +57,14 @@ if (config.mode === "check") {
   process.stdout.write(
     `Connected to ${config.endpoint} (${tools.length} tools: ${tools.map((t) => t.name).join(", ")})\n`
   );
+  const notice = sampleDataNotice(config.token);
+  if (notice) process.stdout.write(`${notice}\n`);
   process.exit(0);
+}
+
+{
+  const notice = sampleDataNotice(config.token);
+  if (notice) process.stderr.write(`${notice}\n`);
 }
 
 const rl = readline.createInterface({
