@@ -1,14 +1,16 @@
 # serpkeep-mcp
 
-Prepare an SEO client report in Claude, ChatGPT or Cursor with [SerpKeep's hosted Google Search Console MCP server](https://serpkeep.com/google-search-console-mcp). Compare clicks across two saved periods, find competing pages and export saved rows as CSV or JSON. Connect Google Analytics 4 and Bing Webmaster Tools separately to add organic sessions and Bing search data.
+Prepare an SEO client report in Claude, ChatGPT or Cursor with [SerpKeep's hosted Google Search Console MCP server](https://serpkeep.com/google-search-console-mcp?utm_source=npm&utm_medium=readme). Compare clicks across two saved periods, find competing pages and export saved rows as CSV or JSON. Connect Google Analytics 4 and Bing Webmaster Tools separately to add organic sessions and Bing search data.
+
+**Start here:** [sign in to SerpKeep free with Google](https://serpkeep.com/?utm_source=npm&utm_medium=readme) to use your own Search Console data. Without an account, the bridge and the hosted server answer from sample data.
 
 Use the hosted URL directly in clients that support remote MCP. This package provides a zero-dependency stdio bridge for clients that need a local process.
 
-[SerpKeep plans](https://serpkeep.com/pricing) include free on-demand Search Console reports. Paid plans cost $29 a month for Pro, $79 for Agency and $149 for Scale (USD).
+[SerpKeep plans](https://serpkeep.com/pricing?utm_source=npm&utm_medium=readme) include free on-demand Search Console reports. Paid plans cost $29 a month for Pro, $79 for Agency and $149 for Scale (USD).
 
-[Sign in to SerpKeep](https://serpkeep.com/dashboard) with Google before authorizing a remote connector in the same browser profile. Otherwise the connector uses sample data. Run `list_properties` and check for `dataSource` set to `live`. If it says `demo`, sign in and reconnect. Search Console access is read-only. Add GA4 or Bing separately in the dashboard.
+[Sign in to SerpKeep](https://serpkeep.com/dashboard?utm_source=npm&utm_medium=readme) with Google before authorizing a remote connector in the same browser profile. Otherwise the connector uses sample data. Run `list_properties` and check for `dataSource` set to `live`. If it says `demo`, sign in and reconnect. Search Console access is read-only. Add GA4 or Bing separately in the dashboard.
 
-[Setup and a two-period example](https://serpkeep.com/google-search-console-mcp) · [Tool reference](https://serpkeep.com/docs#mcp) · [Try sample data](https://serpkeep.com/mcp#playground)
+[Setup and a two-period example](https://serpkeep.com/google-search-console-mcp?utm_source=npm&utm_medium=readme) · [Tool reference](https://serpkeep.com/docs?utm_source=npm&utm_medium=readme#mcp) · [Try sample data](https://serpkeep.com/mcp?utm_source=npm&utm_medium=readme#playground)
 
 ## Quick start (hosted remote MCP, recommended)
 
@@ -85,9 +87,9 @@ See [examples/claude-desktop-stdio.json](./examples/claude-desktop-stdio.json) a
 
 SerpKeep keeps up to 15,000 web rows per property, newest dates first. A new sync can displace earlier rows. The snapshot expires 365 days after its last write. Keep independent copies and check that both periods are present before comparing. Sync on demand while Google still supplies the data.
 
-- Connect your workspace: [https://serpkeep.com](https://serpkeep.com)
-- Live browser MCP playground: [https://serpkeep.com/mcp](https://serpkeep.com/mcp)
-- Free zero-signup browser SEO tools: [https://serpkeep.com/tools/keyword-cannibalization-checker](https://serpkeep.com/tools/keyword-cannibalization-checker)
+- Connect your workspace: [https://serpkeep.com](https://serpkeep.com?utm_source=npm&utm_medium=readme)
+- Live browser MCP playground: [https://serpkeep.com/mcp](https://serpkeep.com/mcp?utm_source=npm&utm_medium=readme)
+- Free zero-signup browser SEO tools: [https://serpkeep.com/tools/keyword-cannibalization-checker](https://serpkeep.com/tools/keyword-cannibalization-checker?utm_source=npm&utm_medium=readme)
 
 ## License
 
