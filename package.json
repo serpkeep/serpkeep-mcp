@@ -1,6 +1,6 @@
 {
   "name": "serpkeep-mcp",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "Zero-dependency MCP stdio bridge and client setup for SerpKeep (Google Search Console, GA4, Bing Webmaster Tools, and SEO change reports).",
   "license": "MIT",
   "type": "module",
@@ -38,7 +38,8 @@
     "claude",
     "cursor"
   ],
-  "homepage": "https://serpkeep.com/",
+  "mcpName": "com.serpkeep/serpkeep",
+  "homepage": "https://serpkeep.com/?utm_source=npm&utm_medium=package",
   "bugs": {
     "url": "https://github.com/serpkeep/serpkeep-mcp/issues"
   },
