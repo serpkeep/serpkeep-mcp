@@ -1,0 +1,32 @@
+{
+  "name": "serpkeep",
+  "displayName": "SerpKeep",
+  "version": "1.0.0",
+  "description": "Prepare SEO client reports from Google Search Console. Compare clicks between two periods, find competing pages and page 2 queries, and export saved rows through SerpKeep's hosted MCP server.",
+  "author": {
+    "name": "SerpKeep",
+    "email": "hello@serpkeep.com"
+  },
+  "homepage": "https://serpkeep.com",
+  "repository": "https://github.com/serpkeep/serpkeep-mcp",
+  "license": "MIT",
+  "keywords": [
+    "google-search-console",
+    "search-console",
+    "gsc",
+    "seo",
+    "seo-report",
+    "keyword-cannibalization",
+    "striking-distance",
+    "google-analytics",
+    "bing-webmaster-tools",
+    "mcp"
+  ],
+  "logo": "assets/logo.png",
+  "skills": "./skills/",
+  "mcpServers": {
+    "serpkeep": {
+      "url": "https://serpkeep.com/mcp"
+    }
+  }
+}
