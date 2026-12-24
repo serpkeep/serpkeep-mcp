@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "serpkeep": {
+      "type": "http",
+      "url": "https://serpkeep.com/mcp"
+    }
+  }
+}
