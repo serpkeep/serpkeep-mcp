@@ -38,6 +38,17 @@ Use the hosted URL directly in clients that support remote MCP. This package pro
 claude mcp add --transport http serpkeep https://serpkeep.com/mcp
 ```
 
+### Gemini CLI
+```bash
+gemini extensions install https://github.com/serpkeep/serpkeep-mcp
+```
+
+### Agent plugin and skill
+This repository is also an [Agent Plugins](https://agent-plugins.org) package. `plugin.json`, `mcp.json` and `skills/serpkeep` connect the hosted server and explain which tool answers which question. Clients that load that format, such as Kiro, Cursor and Hermes Agent, can install it from the repository URL. To add only the skill:
+```bash
+npx skills add serpkeep/serpkeep-mcp
+```
+
 ### ChatGPT / OpenAI MCP clients
 Connect `https://serpkeep.com/mcp` using OAuth 2.1 Dynamic Client Registration (`/.well-known/oauth-protected-resource`).
 

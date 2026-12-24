@@ -1,0 +1,11 @@
+{
+  "name": "serpkeep",
+  "version": "1.0.0",
+  "description": "Prepare SEO client reports from Google Search Console. Compare clicks between two periods, find competing pages and page 2 queries, and export saved rows through SerpKeep's hosted MCP server.",
+  "mcpServers": {
+    "serpkeep": {
+      "url": "https://serpkeep.com/mcp",
+      "type": "http"
+    }
+  }
+}

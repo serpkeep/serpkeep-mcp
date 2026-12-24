@@ -1,0 +1,33 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.serpkeep/serpkeep",
+  "title": "SerpKeep",
+  "description": "Hosted Google Search Console MCP. Compare periods, find competing pages and export saved rows.",
+  "version": "0.1.3",
+  "websiteUrl": "https://serpkeep.com/?utm_source=mcp-registry",
+  "icons": [
+    {
+      "src": "https://serpkeep.com/brand/logo-mark.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://serpkeep.com/mcp"
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "serpkeep-mcp",
+      "version": "0.2.3",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
