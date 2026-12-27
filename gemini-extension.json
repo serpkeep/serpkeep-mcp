@@ -1,7 +1,7 @@
 {
   "name": "serpkeep",
-  "version": "1.0.0",
-  "description": "Prepare SEO client reports from Google Search Console. Compare clicks between two periods, find competing pages and page 2 queries, and export saved rows through SerpKeep's hosted MCP server.",
+  "version": "1.1.0",
+  "description": "Run an SEO audit or site audit on any public page, with no Search Console site needed. Connect Google Search Console to explain a traffic drop, find keywords close to page one, find keyword cannibalization and write SEO reports for clients. For rank tracking, use the SerpKeep dashboard.",
   "mcpServers": {
     "serpkeep": {
       "url": "https://serpkeep.com/mcp",

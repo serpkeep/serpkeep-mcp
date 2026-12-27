@@ -1,14 +1,14 @@
 # serpkeep-mcp
 
-Prepare an SEO client report in Claude, ChatGPT or Cursor with [SerpKeep's hosted Google Search Console MCP server](https://serpkeep.com/google-search-console-mcp?utm_source=npm&utm_medium=readme). Compare clicks across two saved periods, find competing pages and export saved rows as CSV or JSON. Connect Google Analytics 4 and Bing Webmaster Tools separately to add organic sessions and Bing search data.
+Run an SEO audit on any public page, explain a traffic drop and write SEO reports for clients in Claude, ChatGPT or Cursor with [SerpKeep's hosted Google Search Console MCP server](https://serpkeep.com/google-search-console-mcp?utm_source=npm&utm_medium=readme). Compare clicks across two periods, find competing pages and export saved rows as CSV or JSON. Connect Bing Webmaster Tools separately to add Bing search data. Google Analytics 4: coming soon.
 
-**Start here:** [sign in to SerpKeep free with Google](https://serpkeep.com/?utm_source=npm&utm_medium=readme) to use your own Search Console data. Without an account, the bridge and the hosted server answer from sample data.
+**Start here:** [sign in to SerpKeep free with Google](https://serpkeep.com/?utm_source=npm&utm_medium=readme) to use your own Search Console data. Without an account you can check public pages and try the other tools on sample data.
 
 Use the hosted URL directly in clients that support remote MCP. This package provides a zero-dependency stdio bridge for clients that need a local process.
 
 [SerpKeep plans](https://serpkeep.com/pricing?utm_source=npm&utm_medium=readme) include free on-demand Search Console reports. Paid plans cost $29 a month for Pro, $79 for Agency and $149 for Scale (USD).
 
-[Sign in to SerpKeep](https://serpkeep.com/dashboard?utm_source=npm&utm_medium=readme) with Google before authorizing a remote connector in the same browser profile. Otherwise the connector uses sample data. Run `list_properties` and check for `dataSource` set to `live`. If it says `demo`, sign in and reconnect. Search Console access is read-only. Add GA4 or Bing separately in the dashboard.
+When you add the hosted server, the approval page opens in your browser: connect Search Console with Google there, or continue with sample data. Run `list_properties` and check for `dataSource` set to `live`. If it says `demo`, reconnect and choose Google. Search Console access is read-only. Add Bing separately in the dashboard.
 
 [Setup and a two-period example](https://serpkeep.com/google-search-console-mcp?utm_source=npm&utm_medium=readme) · [Tool reference](https://serpkeep.com/docs?utm_source=npm&utm_medium=readme#mcp) · [Try sample data](https://serpkeep.com/mcp?utm_source=npm&utm_medium=readme#playground)
 
@@ -85,13 +85,13 @@ See [examples/claude-desktop-stdio.json](./examples/claude-desktop-stdio.json) a
 | `query_search_analytics` | GSC | Query clicks, impressions, CTR and position for saved dates. Default sync omits country and device. |
 | `find_cannibalization` | GSC | Detect queries split across competing URLs with wasted-click scores and canonical fixes. |
 | `find_striking_distance` | GSC | Surface Page 2 queries (positions 11 to 20 by default) ranked by estimated Top-3 click upside. |
-| `compare_periods` | GSC | Compare saved periods and review up to 25 changes by absolute click difference. |
+| `compare_periods` | GSC | Compare two periods, read from Google when the days are not saved, and review up to 25 changes by absolute click difference. |
 | `export_unlimited_rows` | GSC | Export saved rows in CSV or JSON. Storage limits apply despite the tool name. |
 | `query_ga4_organic` | GA4 | Query organic landing page sessions. Request users or key events separately. |
 | `query_bing_webmaster` | Bing | Query Bing Webmaster Tools clicks, impressions, CTR, and average position. |
 | `generate_client_report` | All | Generate a Markdown or JSON report. Check optional GA4 and Bing dates separately. |
 | `find_ctr_opportunities` | GSC | Compare CTR with position benchmarks. |
-| `audit_site_seo` | Web | Check public pages, redirects and crawl files. |
+| `audit_site_seo` | Web | SEO audit of any public page: redirects, crawl files, titles, headings and canonicals. |
 | `get_ai_visibility` | GSC | Inspect available AI Overviews and AI Mode data. |
 
 ## Storage and export limits
