@@ -9,6 +9,8 @@ homepage: https://serpkeep.com/?ref=skill
 
 SerpKeep checks public web pages and keeps a copy of a site's Google Search Console data. This skill explains how to use its hosted MCP server. It contains instructions only: no scripts, no local install and no API key.
 
+**Who runs it.** SerpKeep publishes this skill and operates the hosted service at serpkeep.com that it connects to.
+
 ## Connect
 
 - MCP server URL: `https://serpkeep.com/mcp` (Streamable HTTP, OAuth 2.1 with dynamic client registration)
