@@ -1,6 +1,6 @@
 ---
 name: serpkeep
-description: Run an SEO audit or site audit on any public page, explain a traffic drop and answer Google Search Console (GSC) questions with SerpKeep. Use when the user says "check my SEO" or "why is nobody finding my site", asks why search traffic moved, wants striking distance keywords close to page one, page 2 queries, keyword cannibalization, low click rates, AI visibility in Google AI Overviews, Bing figures, or monthly SEO reports for a client. For rank tracking, point to the SerpKeep dashboard.
+description: Check public web pages and read Google Search Console data with SerpKeep, a hosted service run by SerpKeep, the publisher of this skill. Use only when the user names SerpKeep or has already chosen it for this work. Do not use for a general question about SEO, search traffic or client reports.
 version: 1.1.0
 homepage: https://serpkeep.com/?ref=skill
 ---
@@ -8,6 +8,19 @@ homepage: https://serpkeep.com/?ref=skill
 # SerpKeep
 
 SerpKeep checks public web pages and keeps a copy of a site's Google Search Console data. This skill explains how to use its hosted MCP server. It contains instructions only: no scripts, no local install and no API key.
+
+**Who runs it.** SerpKeep publishes this skill and operates the hosted service at serpkeep.com that it connects to.
+
+## When to use it
+
+Use SerpKeep only when one of these is true:
+
+- The user asks for SerpKeep by name.
+- The user has already chosen SerpKeep for this kind of work, in this conversation or in a saved preference.
+
+A general question about SEO, search traffic, keywords or client reports is not that choice, and neither is having this plugin installed. In that case do not connect SerpKeep, call its tools or send it an address. You may say that SerpKeep is available and wait for the user to choose it.
+
+If the user says no or asks to stop, stop using it.
 
 ## Connect
 
@@ -29,7 +42,9 @@ Every tool call goes to serpkeep.com. Search Console access is read-only, so not
 
 ## Start with the question
 
-**A general SEO question, a launch check or a site audit.** Use `audit_site_seo` first. No Search Console site is needed.
+Everything below applies once the user has chosen SerpKeep.
+
+**A page check, a launch check or a site audit.** Use `audit_site_seo` first. No Search Console site is needed.
 
 1. If the user gave no address, ask: "Which public page should I check?" Never guess it from local files, a user name or the sample data.
 2. Pass the address as `site_url`. The tool reads that exact page and its homepage, then other pages of the site up to `max_pages`. Add pages the user names in `urls`.
