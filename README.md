@@ -4,6 +4,8 @@ Run an SEO audit on any public page, explain a traffic drop and write SEO report
 
 **Start here:** [sign in to SerpKeep free with Google](https://serpkeep.com/?utm_source=npm&utm_medium=readme) to use your own Search Console data. Without an account you can check public pages and try the other tools on sample data.
 
+**Who runs it:** SerpKeep publishes this package and operates the hosted service at serpkeep.com. Every tool call goes to that service, which stores a copy of the Search Console rows of the sites you connect.
+
 Use the hosted URL directly in clients that support remote MCP. This package provides a zero-dependency stdio bridge for clients that need a local process.
 
 [SerpKeep plans](https://serpkeep.com/pricing?utm_source=npm&utm_medium=readme) include free on-demand Search Console reports. Paid plans cost $29 a month for Pro, $79 for Agency and $149 for Scale (USD).
