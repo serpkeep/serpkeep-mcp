@@ -104,6 +104,11 @@ SerpKeep keeps up to 15,000 web rows per property, newest dates first. A new syn
 - Live browser MCP playground: [https://serpkeep.com/mcp](https://serpkeep.com/mcp?utm_source=npm&utm_medium=readme)
 - Free zero-signup browser SEO tools: [https://serpkeep.com/tools/keyword-cannibalization-checker](https://serpkeep.com/tools/keyword-cannibalization-checker?utm_source=npm&utm_medium=readme)
 
+## Privacy and support
+
+- Privacy policy: [https://serpkeep.com/privacy](https://serpkeep.com/privacy)
+- Support: [hello@serpkeep.com](mailto:hello@serpkeep.com)
+
 ## License
 
 MIT License. See [LICENSE](./LICENSE).
